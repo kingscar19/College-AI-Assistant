@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College AI Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-animation"></div>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+
+        <div class="sidebar">
+
+            <div class="logo-area">
+                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" alt="bot">
+                <h2>College AI</h2>
+            </div>
+
+            <div class="menu">
+
+                <button onclick="quickQuestion('Admission process')">Admissions</button>
+
+                <button onclick="quickQuestion('Placement details')">Placements</button>
+
+                <button onclick="quickQuestion('Exam information')">Exams</button>
+
+                <button onclick="quickQuestion('Departments available')">Departments</button>
+
+                <button onclick="quickQuestion('Hostel facilities')">Hostel</button>
+
+                <button onclick="quickQuestion('Scholarships')">Scholarships</button>
+
+                <button onclick="showHelp()">Help Section</button>
+
+            </div>
+
+            <div class="dark-mode-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="darkToggle">
+                    <span class="slider"></span>
+                </label>
+                <span>Dark Mode</span>
+            </div>
+
+        </div>
+
+        <!-- Main Chat -->
+
+        <div class="chat-container">
+
+            <div class="chat-header">
+                <div>
+                    <h1>College AI Assistant</h1>
+                    <p>Your Smart Campus Helper</p>
+                </div>
+
+                <div class="online-status">
+                    <span></span>
+                    Online
+                </div>
+            </div>
+
+            <div id="chat-box" class="chat-box">
+
+                <div class="message bot-message">
+                    <p>Hello 👋 Ask me about admissions, placements, exams, departments, hostel, fees, scholarships, or campus facilities.</p>
+                    <span class="timestamp">Now</span>
+                </div>
+
+            </div>
+
+            <div class="typing" id="typing">
+                AI Assistant is typing...
+            </div>
+
+            <div class="input-area">
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Type your question..."
+                    autocomplete="off"
+                >
+
+                <button onclick="sendMessage()">
+                    Send
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
